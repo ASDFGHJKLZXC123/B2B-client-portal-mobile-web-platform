@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Models\AuditLog;
 use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Spatie\Permission\Models\Role;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -90,6 +91,8 @@ class UserTable extends Component
             ->orderBy($this->sortBy, $this->sortDir)
             ->paginate(15);
 
-        return view('livewire.admin.user-table', compact('users'));
+        $roles = Role::orderBy('name')->pluck('name');
+
+        return view('livewire.admin.user-table', compact('users', 'roles'));
     }
 }
