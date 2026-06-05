@@ -7,13 +7,13 @@ use App\Http\Controllers\Admin\SyncController;
 use Illuminate\Support\Facades\Route;
 
 // -------------------------------------------------------------------------
-// Auth — rate-limited, no session guard required yet
+// Auth — only credential submission is rate-limited.
 // -------------------------------------------------------------------------
 
-Route::middleware('throttle:3,1')->group(function () {
-    Route::get('/admin/login',  [AdminAuthController::class, 'showLogin'])->name('admin.login');
-    Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login.post');
-});
+Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
+Route::post('/admin/login', [AdminAuthController::class, 'login'])
+    ->middleware('throttle:3,1')
+    ->name('admin.login.post');
 
 Route::post('/admin/logout', [AdminAuthController::class, 'logout'])
     ->name('admin.logout')
